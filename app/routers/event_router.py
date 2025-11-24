@@ -1,17 +1,14 @@
 from fastapi import APIRouter
-from app.services.event_service import send_risk_event, send_fall_event
+from app.services.event_service import send_event
 
-router = APIRouter(
-    prefix="/event",
-    tags=["Event"]
-)
+router = APIRouter(prefix="/event", tags=["Event"])
 
-@router.post("/fall")
-def fall_event():
-    send_fall_event()
-    return {"message": "Fall event sent to Spring Boot"}
+@router.post("/{event_type}")
+def trigger_event(event_type: str):
+    event_type = event_type.upper()
 
-@router.post("/risk")
-def risk_event():
-    send_risk_event()
-    return {"message": "Risk event sent to Spring Boot"}
+    if event_type not in ["FALL", "RISK"]:
+        return {"error": "Invalid event type"}
+
+    send_event(event_type)
+    return {"message": f"{event_type} event sent to Spring Boot"}

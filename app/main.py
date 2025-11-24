@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from app.tasks import start_tasks
 from app.routers import event_router
+from app.utils.keyboard_listener import keyboard_listener
+import threading
 
 app = FastAPI(
     title="IoT Server",
@@ -13,8 +15,12 @@ app.include_router(event_router.router)
 @app.on_event("startup")
 def on_startup():
     print("FastAPI IoT Simulator started.")
+
     start_tasks()
     print("Schedulers activated (heart rate, temperature, location).")
+    
+    threading.Thread(target=keyboard_listener, daemon=True).start()
+    print("Keyboard listener activated.")
 
 # FastAPI 종료 이벤트
 @app.on_event("shutdown")
