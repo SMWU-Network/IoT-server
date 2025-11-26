@@ -3,6 +3,7 @@ from app.tasks import start_tasks
 from app.routers import event_router
 from app.utils.keyboard_listener import keyboard_listener
 import threading
+from app.config import DEVICE_ID
 
 app = FastAPI(
     title="IoT Server",
@@ -32,6 +33,7 @@ def on_shutdown():
 def root():
     return {
         "message": "IoT Simulator Running",
+        "deviceId": DEVICE_ID,
         "endpoints": [
             "/event/fall",
             "/event/risk",
