@@ -8,5 +8,5 @@ class LocationModel(BaseModel):
 
     class Config:
         json_encoders = {
-            datetime: lambda v: v.strftime("%Y-%m-%d %H:%M:%S")
+            datetime: lambda v: v.strftime("%Y-%m-%dT%H:%M:%S")
         }
